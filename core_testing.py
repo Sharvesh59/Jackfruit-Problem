@@ -133,14 +133,24 @@ def sign_up_page():
         gmail=gmail_inp.get()
         onetime_email=gmail
         patient_details=[name,age,blood,gmail]
+
         if name=="" or age=="" or blood=="" or gmail=="":
             CTkMessagebox(title="ERROR",message="Empty entry box found !",icon="warning")
         elif "@gmail.com" not in gmail:
             CTkMessagebox(title="ERROR", message="Gmail must contain @gmail.com!", icon="warning")
+        elif blood:
+            if blood not in ["A+ve","A-ve","B+ve","B-ve","AB+ve","AB-ve","O+ve","O-ve"]:
+                CTkMessagebox(title="ERROR", message="Blood group doesn't exist", icon="warning")
+        elif gmail:
+            with open("Patients.csv", "r", newline="") as f:
+                reader = csv.reader(f)
+                for row in reader:
+                    if row[3] == gmail:
+                        CTkMessagebox(title="ERROR", message="Email is already taken!", icon="cancel")
         elif age:
             try:
                 age=int(age)
-                OTP_page(signup,patient_details) #argument is taken as signup cuz it'll be deleted once otp opens
+                OTP_page(signup,patient_details)  #argument is taken as signup cuz it'll be deleted once otp opens
             except:
                 CTkMessagebox(title="ERROR", message="Enter numerical value for age!", icon="warning")
 
